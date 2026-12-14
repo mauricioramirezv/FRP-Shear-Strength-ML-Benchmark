@@ -1,0 +1,62 @@
+[
+  {
+    "script": "reproduce_all.py",
+    "exit_code": 0,
+    "shows_usage": true
+  },
+  {
+    "script": "data/prepare_revision_data.py",
+    "exit_code": 0,
+    "shows_usage": true
+  },
+  {
+    "script": "engine/run_models.py",
+    "exit_code": 0,
+    "shows_usage": true
+  },
+  {
+    "script": "engine/run_hybrids.py",
+    "exit_code": 0,
+    "shows_usage": true
+  },
+  {
+    "script": "engine/run_sensitivities.py",
+    "exit_code": 0,
+    "shows_usage": true
+  },
+  {
+    "script": "permutation/restricted_logistic_permutation.py",
+    "exit_code": 0,
+    "shows_usage": true
+  },
+  {
+    "script": "inference/run_clustering.py",
+    "exit_code": 0,
+    "shows_usage": true
+  },
+  {
+    "script": "inference/run_mixed_effects.py",
+    "exit_code": 0,
+    "shows_usage": true
+  },
+  {
+    "script": "inference/campaign_inference.py",
+    "exit_code": 0,
+    "shows_usage": true
+  },
+  {
+    "script": "inference/summarize_revision.py",
+    "exit_code": 0,
+    "shows_usage": true
+  },
+  {
+    "script": "documents/render_documents.py",
+    "exit_code": 0,
+    "shows_usage": true
+  },
+  {
+    "script": "documents/build_response.py",
+    "exit_code": 0,
+    "shows_usage": true
+  }
+]

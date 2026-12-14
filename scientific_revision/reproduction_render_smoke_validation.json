@@ -1,0 +1,6 @@
+{
+  "valid_PDF": true,
+  "n_pages": 2,
+  "second_page_text_present": true,
+  "expected_output_location": true
+}

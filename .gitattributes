@@ -1,0 +1,8 @@
+# Exact bytes are part of the archived scientific and delivery identities.
+# Preserve LF on Windows; editors should retain UTF-8 and LF.
+* -text
+*.xlsx binary
+*.png binary
+*.pdf binary
+*.zip binary
+*.part* binary

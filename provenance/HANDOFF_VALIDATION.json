@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "package_version": "1.0.0-rc.1",
+  "prepared_date_bogota": "2026-12-14",
+  "purpose": "Codex project handoff; publication and complete ML fitting are separate actions",
+  "source_lineage": {
+    "historical_commit": "116a20521db577fdc87d6ed878247e02be8b9842",
+    "historical_blobs_verified": 13,
+    "scientific_archive_sha256": "865a3fdbd7a868c76ab5f7aa8de71e7af73a5ce3e69510f1d34af1bf6f0b5518",
+    "scientific_payload_files_preserved": 126,
+    "scientific_payload_bytes_modified": false
+  },
+  "scientific_checks": {
+    "schema_version": 1,
+    "validated_utc": "2026-12-14T23:27:03.965532+00:00",
+    "purpose": "Independent handoff integrity and inexpensive scientific portability check; not a full model rerun.",
+    "source_package_sha256": "865a3fdbd7a868c76ab5f7aa8de71e7af73a5ce3e69510f1d34af1bf6f0b5518",
+    "source_results_manifest_sha256": "a60e947a3c048958455714d6bff952f8ddf393371016f2a80d02ba7450b38418",
+    "scientific_payload_modified": false,
+    "execution_environment": {
+      "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "all_19_pinned_packages_match": true,
+      "python_matches_exact_reference": true,
+      "PYTHONUTF8": "1"
+    },
+    "archive_restoration": {
+      "success": true,
+      "verified_scientific_files": 3096,
+      "native_entries": 94,
+      "archive_groups": 20,
+      "archive_chunks": 28,
+      "uncompressed_scientific_bytes": 110975885,
+      "all_checksums_valid": true,
+      "relocated_run_manifests": 12,
+      "numerical_outputs_modified": false,
+      "additional_delivery_files_outside_scientific_manifest": [
+        "PACKAGE_VALIDATION.json",
+        "README.md",
+        "restore_results.py",
+        "results_manifest.json"
+      ]
+    },
+    "dry_run": {
+      "returncode": 0,
+      "planned_stages": 31,
+      "destination_created": false
+    },
+    "smoke_test": {
+      "returncode": 0,
+      "completed_stages": [
+        "prepare_data",
+        "exclusion_cohorts",
+        "mechanics",
+        "mechanics_raw_corrected",
+        "source_definition_sensitivities",
+        "published_examples_source_checks",
+        "independent_mechanics_check"
+      ],
+      "stage_count": 7,
+      "scientific_workflow_complete": false,
+      "document_visual_review_completed": false,
+      "regenerated_files": [
+        {
+          "path": "data/verified_53.csv",
+          "restored_sha256": "28fe78319fb1f648526b82592ca32a1e7bbd0aeaa09b09c4af235b9ba490f004",
+          "regenerated_sha256": "28fe78319fb1f648526b82592ca32a1e7bbd0aeaa09b09c4af235b9ba490f004",
+          "bytes_identical": true,
+          "rows": 53
+        },
+        {
+          "path": "data/raw_matched_53.csv",
+          "restored_sha256": "0756430d01a9d2cbfef482a737c801cff402cd48fb39106badbfbc6f84bebe5a",
+          "regenerated_sha256": "0756430d01a9d2cbfef482a737c801cff402cd48fb39106badbfbc6f84bebe5a",
+          "bytes_identical": true,
+          "rows": 53
+        },
+        {
+          "path": "data/broad_compilation_331.csv",
+          "restored_sha256": "3f54bb45077d1d87f47537e485dc834e636bf427eea46c46c9488e3bfb75cd86",
+          "regenerated_sha256": "3f54bb45077d1d87f47537e485dc834e636bf427eea46c46c9488e3bfb75cd86",
+          "bytes_identical": true,
+          "rows": 331
+        },
+        {
+          "path": "data/verified_without_S3.csv",
+          "restored_sha256": "8be4668863cf7836e172e83413f689ea642686a68b4f9b5685a48d5f4fcff7b0",
+          "regenerated_sha256": "8be4668863cf7836e172e83413f689ea642686a68b4f9b5685a48d5f4fcff7b0",
+          "bytes_identical": true,
+          "rows": 49
+        },
+        {
+          "path": "data/verified_without_S5.csv",
+          "restored_sha256": "31cebb088283cdac8fb15713f0223c3157b77602ab802c0acd51bbf0cfa8dbee",
+          "regenerated_sha256": "31cebb088283cdac8fb15713f0223c3157b77602ab802c0acd51bbf0cfa8dbee",
+          "bytes_identical": true,
+          "rows": 45
+        },
+        {
+          "path": "data/verified_without_S8.csv",
+          "restored_sha256": "f8cf070e7f49be234723ae0a5a4387bb1f27f830e7123740dbda4f55e0d0a330",
+          "regenerated_sha256": "f8cf070e7f49be234723ae0a5a4387bb1f27f830e7123740dbda4f55e0d0a330",
+          "bytes_identical": true,
+          "rows": 47
+        },
+        {
+          "path": "mechanics/benchmarks.csv",
+          "restored_sha256": "8426f2aa6a53d659af35afac2f693a32c1e87c47b3a7a426c20ec9d3b3442584",
+          "regenerated_sha256": "8426f2aa6a53d659af35afac2f693a32c1e87c47b3a7a426c20ec9d3b3442584",
+          "bytes_identical": true,
+          "rows": 53
+        }
+      ],
+      "independent_mechanics_predictions": 212,
+      "independent_max_abs_difference_kN": 5.684341886080802e-14
+    },
+    "frozen_workbook_sha256": "6ecb4c23c3a989baf96afb0d6fa918860ad4685b6faa7e12e1b2b600d4d47e3a",
+    "windows_static_path_check": {
+      "invalid_names": [],
+      "case_insensitive_collision_count": 0,
+      "longest_relative_path_characters": 140,
+      "longest_relative_path": "inference/model_inference/verified53/classification_comparisons/evaluation_only_without_S8_vs_small_logistic/campaign_resampling_weights.csv",
+      "windows_runtime_executed": false
+    },
+    "recommendations": [
+      "Preserve scientific_revision/** byte-for-byte with -text in .gitattributes so Git does not change CSV/script/report line endings.",
+      "Set PYTHONUTF8=1 before starting reproduce_all.py so its Python subprocesses also use UTF-8; passing -X utf8 only to the parent does not propagate that setting.",
+      "Use a short restore/reproduction destination on Windows because archived relative paths reach 140 characters.",
+      "Make the outer package manifest also cover the four delivery files omitted from the scientific manifest."
+    ],
+    "not_performed": [
+      "Fresh dependency installation in a clean environment",
+      "Windows or macOS execution",
+      "Complete ML/hybrid/permutation/clustering/mixed-effects refitting",
+      "New reconciliation of S3/S5 primary sources, Alzate example or ACI convention",
+      "GitHub publication, Git tag/release creation or new DOI"
+    ],
+    "limitations_retained": [
+      "The smoke check covers seven inexpensive data/mechanics stages; it is not the 31-stage complete scientific reproduction.",
+      "The independent scalar mechanics comparison is a computational agreement check and does not settle source/example discrepancies.",
+      "Restoration changes data-location metadata in 12 run manifests only, retaining a RESTORE_AUDIT.json; numerical records and original archived bytes are preserved."
+    ]
+  },
+  "git_preparation_tests": {
+    "status": "passed",
+    "live_git_transport": "HTTPS clone attempted but failed with an untrusted TLS certificate chain; certificate verification remained enabled",
+    "remote_api_read": "Succeeded; inspected main, tag references and complete tree; verified all 13 blobs",
+    "live_github_write_performed": false,
+    "test_count": 22,
+    "elapsed_seconds": 0.942,
+    "offline_fixture": true,
+    "windows_line_ending_simulation": "Inherited core.autocrlf=true tested; helper new-clone configuration preserves exact bytes",
+    "tests_report": "Executed in this handoff on Linux against isolated local bare repositories"
+  },
+  "remote_state_at_inspection": {
+    "main": "116a20521db577fdc87d6ed878247e02be8b9842",
+    "tag_refs": [],
+    "new_branch_created_by_this_handoff": false,
+    "new_commit_created_on_github": false,
+    "tag_created": false,
+    "release_created": false,
+    "new_doi_created": false
+  },
+  "not_claimed": [
+    "Fresh full ML refit",
+    "Fresh dependency installation",
+    "Native Windows or macOS execution",
+    "New resolution of scientific source limitations"
+  ],
+  "helper_checks": {
+    "python_syntax": "31 sources parsed with Python 3.10 grammar",
+    "pinned_environment": "Python 3.12.16 and all 19 packages match",
+    "wrapper_plan": "31 stages; no destination created",
+    "wrapper_prepare": "39 source/input files; no analyses executed",
+    "full_ml_refit": false
+  },
+  "complete_payload_git_roundtrip": {
+    "status": "passed",
+    "scope": "Actual full payload imported into an isolated local Git fixture; the fixture used its own synthetic base SHA, not a reconstructed upstream commit.",
+    "public_repository_contacted": false,
+    "real_repo_or_delivery_modified": false,
+    "original_baseline_ancestor_preserved": true,
+    "helper_created_commit": false,
+    "delivery_files_verified_after_import": 164,
+    "scientific_files_verified_after_import": 3096,
+    "manifest_staging": {
+      "action": "staged",
+      "branch": "sci-r1-scientific-revision-2026-12-14",
+      "manifest_paths": 165,
+      "verification": "passed",
+      "remote_write": false,
+      "commit_created": false
+    },
+    "staged_changed_files": 154,
+    "unlisted_local_file_staged": false,
+    "cached_diff_check": "passed",
+    "checkout_with_autocrlf_true_integrity": "passed",
+    "publication_performed": false
+  },
+  "delivery_verification": {
+    "status": "passed",
+    "manifested_payload_files": 164,
+    "manifest_itself_additionally_copied": true,
+    "historical_blobs": 13,
+    "scientific_inventory_entries": 3096,
+    "python_sources_parsed": 31,
+    "json_notebooks_parsed": 22,
+    "new_document_local_links": "checked",
+    "checksums_are_not_author_signatures": true
+  }
+}

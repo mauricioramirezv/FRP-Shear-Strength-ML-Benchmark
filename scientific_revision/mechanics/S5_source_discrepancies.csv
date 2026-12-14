@@ -1,0 +1,9 @@
+row_id,specimen,fc_MPa,fc_primary_28d_MPa,fsy_MPa,fy_primary_MPa,fu_primary_MPa,V_kN,Vf_kN,primary_control_kN,Vf_from_primary_controls_kN,FM,fc_resolution,FM_resolution
+A1-146,CP2-VW,26.7,34.7,550,400,550,173.0,68.0,105.0,68.0,D,28-day source vs frozen; testing age/conversion basis not recovered,Table4 reports structural shear failure; does not provide specimen-level D/R mapping
+A1-147,CP2-1VS,26.7,34.7,550,400,550,163.0,58.0,105.0,58.0,D,28-day source vs frozen; testing age/conversion basis not recovered,Table4 reports structural shear failure; does not provide specimen-level D/R mapping
+A1-148,CP2-1DS,26.7,34.7,550,400,550,178.0,73.0,105.0,73.0,D,28-day source vs frozen; testing age/conversion basis not recovered,Table4 reports structural shear failure; does not provide specimen-level D/R mapping
+A1-150,CP3-1VS,26.7,34.7,550,400,550,94.5,32.0,62.5,32.0,D,28-day source vs frozen; testing age/conversion basis not recovered,Table4 reports structural shear failure; does not provide specimen-level D/R mapping
+A1-151,CS2-VW,26.7,34.7,550,400,550,170.0,65.0,105.0,65.0,D,28-day source vs frozen; testing age/conversion basis not recovered,Table4 reports structural shear failure; does not provide specimen-level D/R mapping
+A1-152,CS2-DW,26.7,34.7,550,400,550,182.0,77.0,105.0,77.0,D,28-day source vs frozen; testing age/conversion basis not recovered,Table4 reports structural shear failure; does not provide specimen-level D/R mapping
+A1-153,CS3-VW,26.7,34.7,550,400,550,108.0,45.5,62.5,45.5,R,28-day source vs frozen; testing age/conversion basis not recovered,R label not independently supported by recovered Table4; keep frozen and flag
+A1-154,CS3-DW,26.7,34.7,550,400,550,110.0,47.5,62.5,47.5,D,28-day source vs frozen; testing age/conversion basis not recovered,Table4 reports structural shear failure; does not provide specimen-level D/R mapping

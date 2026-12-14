@@ -1,0 +1,170 @@
+% Integrate as a supplement section; reuse the shared bibliography.
+% Requires amsmath. Numbering is left to the parent document.
+\section{Reconstructed mechanics equations and source checks}
+\label{sec:mechanics_reconstruction}
+
+The four historical benchmarks were recalculated without fitting parameters to the
+53 outcomes. Lengths are in mm, stresses in MPa and forces in N before division
+by 1000 to obtain kN. Stored reinforcement percentages are divided by 100.
+We distinguish $E_f^{\rm MPa}=1000E_f^{\rm GPa}$ because the empirical fib and
+Alzate stiffness expressions use GPa. The archived $t_f$ denotes total FRP
+thickness, $\rho_f$ the archived FRP reinforcement fraction, $\beta$ the fibre
+angle, and $W\in\{S,U,C\}$ side bonding, U wrapping and complete wrapping.
+The historical approximation is $\theta=45^\circ$ and
+$\varepsilon_{fu}=f_{fu}/E_f^{\rm MPa}$. No environmental or partial-resistance
+factor is applied in this scientific comparison. These choices do not constitute
+a design prescription. In particular, ACI 440.2R-17\cite{ref10} is a historical
+benchmark; it has been superseded by ACI PRC-440.2-23\cite{ref49}.
+
+For a model-specific effective stress $f_{fe}$ and vertical length $z$, the common
+force calculation is
+\begin{equation}
+\widehat V_f=\frac{\rho_f b_w f_{fe}z(\sin\beta+\cos\beta)}{1000}.
+\label{eq:mechanics_common_force}
+\end{equation}
+The archived $\rho_f$ is retained for historical reproduction. An explicit
+sensitivity replaces it by $2t_fw_f/(s_fb_w)$; the two definitions are not
+silently interchanged.
+
+\subsection{ACI historical implementation}
+
+The implemented SI expressions are
+\begin{align}
+L_e&=\frac{23300}{(t_fE_f^{\rm MPa})^{0.58}},&
+k_1&=\left(\frac{f_c}{27}\right)^{2/3},\\
+k_{2,\rm raw}&=1-\frac{c_WL_e}{d_{fv}},&
+c_W&=\begin{cases}2,&W=S,\\1,&W=U,\end{cases}\\
+k_2&=\max(0,k_{2,\rm raw}),&
+\varepsilon_{fe}&=\begin{cases}
+\min\{0.004,0.75\varepsilon_{fu},k_1k_2L_e/11900\},&W=S,U,\\
+\min\{0.004,0.75\varepsilon_{fu}\},&W=C.
+\end{cases}
+\end{align}
+Equation~\ref{eq:mechanics_common_force} uses $z=d_{fv}$ and
+$f_{fe}=E_f^{\rm MPa}\varepsilon_{fe}$. The historical run sets $d_{fv}=d$.
+The negative raw bond factors for nine S1 and two S7 specimens indicate that this
+geometric approximation lies outside the usable bond geometry. Clipping these
+values to zero is an explicit computational convention, not a prediction of zero
+measured strengthening benefit. The alternative $d_{fv}=h_f$, with $h_f$ the
+archived FRP height, is reported only as a sensitivity because $h_f$ has not been
+established as the code's effective depth for every specimen.
+
+Log ratios exclude the 11 nonpositive predictions without adding an arbitrary
+epsilon, leaving 42 specimens from six campaigns. Main MAE and RMSE retain all
+53 observations; a common-cohort comparison using the same 42 positive-prediction
+cases is reported separately. Unconservative percentages use an explicit
+denominator: 35.85\% of all 53 observations and 45.24\% of the 42 positive
+predictions.
+
+\subsection{fib Bulletin 14 carbon-FRP branch}
+
+Define $q=f_c^{2/3}/(E_f^{\rm GPa}\rho_f)$. The historical
+implementation\cite{ref9} uses
+\begin{align}
+\varepsilon_R&=0.17q^{0.30}\varepsilon_{fu},&
+\varepsilon_D&=0.65q^{0.56}\times10^{-3},\\
+\varepsilon_{fe}&=\begin{cases}
+\min\{0.006,\varepsilon_R,\varepsilon_D\},&W=S,U,\\
+\min\{0.006,\varepsilon_R\},&W=C.
+\end{cases}
+\end{align}
+The force calculation uses $f_{fe}=E_f^{\rm MPa}\varepsilon_{fe}$ and $z=0.9d$.
+
+\subsection{Chen--Teng debonding and rupture branches}
+
+For $W=S,U$, the debonding branch\cite{ref2} uses the following full-depth
+approximation:
+\begin{align}
+h_e&=0.9d,&L_e&=\sqrt{\frac{E_f^{\rm MPa}t_f}{\sqrt{f_c}}},\\
+L_{\max}&=\begin{cases}h_e/(2\sin\beta),&W=S,\\h_e/\sin\beta,&W=U,\end{cases}
+&\lambda&=L_{\max}/L_e,\\
+\beta_L&=\sin\!\left[\frac{\pi}{2}\min(1,\lambda)\right],&
+r_w&=\min\!\left(1,\frac{w_f}{s_f\sin\beta}\right),\\
+\beta_w&=\sqrt{\frac{2-r_w}{1+r_w}},&
+\sigma_{\max}&=\min\!\left\{f_{fu},0.427\beta_w\beta_L
+\sqrt{\frac{E_f^{\rm MPa}\sqrt{f_c}}{t_f}}\right\}.
+\end{align}
+The stress-distribution factor is
+\begin{equation}
+D_f=\begin{cases}
+\displaystyle\frac{2}{\pi\lambda}\tan\!\left(\frac{\pi\lambda}{4}\right),&0<\lambda\leq1,\\[3pt]
+\displaystyle1-\frac{\pi-2}{\pi\lambda},&\lambda>1.
+\end{cases}
+\end{equation}
+This short-bond expression is algebraically equivalent to the original sine and
+cosine expression. We use $f_{fe}=D_f\sigma_{\max}$ and $z=h_e$. The coefficient
+0.427 is the mean-strength value; the design lower-bound value 0.315 is evaluated
+as a separate sensitivity. The width factor is bounded below by $\sqrt{1/2}$,
+consistent with the continuous-sheet convention. For complete wraps, the rupture
+branch\cite{ref3} is
+\begin{equation}
+f_{fe}=\tfrac12\min\{f_{fu},0.015E_f^{\rm MPa}\},\qquad z=0.9d.
+\end{equation}
+Here $D_f=1/2$ corresponds to the full-depth assumption $z_t=0$ in
+$D_f=(1+z_t/z_b)/2$. It is not a universal factor for arbitrary partial-height
+layouts. Bond length descriptors computed for complete wraps are exploratory
+descriptors; they do not replace this rupture branch.
+
+\subsection{Published Alzate variants}
+
+The primary thesis\cite{ref51} supplies two simplified variants, Eq.~5.83 with
+longitudinal steel and Eq.~5.84 without it. Printed page~105 states that the
+subsequent calculations omit longitudinal steel. The historical benchmark uses
+the published Eq.~5.84, with the following explicit conventions:
+\begin{align}
+f_{ctm}&=0.30f_c^{2/3},&
+L_e&=\sqrt{\frac{E_f^{\rm MPa}t_f}{2f_{ctm}}},\\
+L_{\max}&=\begin{cases}h_f/(2\sin\beta),&W=S,\\h_f/\sin\beta,&W=U,\end{cases}
+&l_b&=\min(L_{\max},L_e),\\
+A&=\rho_fE_f^{\rm GPa}+\rho_{sv}E_s^{\rm GPa},&E_s^{\rm GPa}&=200.
+\end{align}
+The archived FRP height is used as $h_f$ without inventing an unreported top
+setback. The effective strains of Eq.~5.84 are
+\begin{equation}
+\varepsilon_{fe}=\begin{cases}
+0.0096(Al_b)^{-0.48},&W=S,\\
+0.022(Al_b)^{-0.56},&W=U,\\
+3.04(Af_c)^{-0.88}\varepsilon_{fu},&W=C.
+\end{cases}
+\end{equation}
+With $B=\rho_{sl}E_s^{\rm GPa}$, the separately evaluated longitudinal-steel
+variant, Eq.~5.83, is
+\begin{equation}
+\varepsilon_{fe}=\begin{cases}
+0.0049[B/(Al_b)]^{0.49},&W=S,\\
+0.0079[B/(Al_b)]^{0.52},&W=U,\\
+0.68[B/(Af_c)]^{0.67}\varepsilon_{fu},&W=C.
+\end{cases}
+\end{equation}
+For both variants, $f_{fe}=E_f^{\rm MPa}\varepsilon_{fe}$; $z=h_f$ for open wraps
+and $z=0.9d$ for complete wraps. No fitted correction or undocumented strain cap
+is added. Using Eq.~5.83 changes MAE from 31.355454 to 30.220880~kN; using
+$0.9d$ instead of $h_f$ for the open-wrap geometric approximation yields
+32.899383~kN. These are explicit modeling sensitivities.
+
+\subsection{Numerical verification and remaining source limits}
+
+A second scalar implementation reproduces the 53 predictions from all four
+equations to a maximum difference of $5.69\times10^{-14}$~kN. Published examples
+provide additional, narrower checks. From thesis Figure~6.1 and Tables~6.2 and
+6.6, the fib U90S5-a prediction is 126.214115 versus 126.23~kN reported; the
+Chen--Teng W90S5 prediction is 206.002440 versus 206.00~kN; and the ACI W90S5
+prediction is 122.075520 versus 122.09~kN. These cases check specific branches,
+not every geometry and failure mechanism.
+
+For the Alzate W90S5 example, the historical $f_{fu}/E_f$ strain convention
+produces 141.444641~kN versus 128.35~kN reported. Replacing that convention by
+the manufacturer's 0.015 strain in thesis Table~6.2 gives 127.300177~kN; the
+remaining difference is unresolved and was not removed by tuning a parameter.
+Two fib side-bonded effective strains from the corrected S7 primary
+reference\cite{ref41} match to six decimals. Its negative ACI effective-strain
+values have a factor convention discrepancy and do not constitute valid-capacity
+checks. The accompanying verification archive retains these mismatches.
+
+The original S3 experimental report was not recovered in full, so its four
+records have not been independently reverified against the primary numerical
+tables in this revision. Source-informed S5 and assumed S8 cube-conversion
+scenarios preserve the frozen dataset and are reported separately. Thus the
+computational reconstruction is reproducible, but a claim that all input
+definitions and all published numerical examples have been fully reconciled
+would exceed the available evidence.
