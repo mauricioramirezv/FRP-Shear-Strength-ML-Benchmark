@@ -1,77 +1,121 @@
 # FRP Shear Strength: Cross-Study Machine Learning Benchmark
 
-Research materials for the study *“Study-aware machine learning for the FRP shear contribution of reinforced concrete beams: experimental provenance, leave-one-study-out validation and mechanics-based benchmarks.”*
+Research code, data provenance and archived results for **Paper Structures / SCI-26-3516.R1**.
 
-## Scientific objective
+**Package:** `1.0.0-rc.1` · **Prepared:** 2026-12-14 · **Status:** local release candidate, with scientific limitations retained.
 
-This project investigates machine-learning analyses of the experimental FRP shear contribution (`Vf_kN`) in reinforced-concrete beams strengthened with fiber-reinforced polymer (FRP). The frozen modeling dataset contains 53 specimens from eight experimental campaigns. The notebooks cover regression, failure-mode classification, clustering, and comparisons of study-aware and random validation protocols.
+**Para empezar en español:** [INICIO_CODEX.md](INICIO_CODEX.md). Open this folder in VS Code with Codex, or open [FRP_Structures.code-workspace](FRP_Structures.code-workspace).
 
-This repository is a research snapshot. The deposited notebooks and outputs do not provide a complete, independently verified reproduction of every analysis described in the manuscript. In particular, mechanics-based benchmark calculations, residual heterogeneity analyses, and some nested comparisons require additional code and validation. Deposited results must not be treated as proof that those analyses can be regenerated from this snapshot.
+## Scientific scope
 
-## Repository contents
+This project studies the FRP contribution to the shear resistance of reinforced-concrete beams using a frozen dataset of **53 specimens from eight experimental campaigns**. It compares study-aware and random validation, regression, failure-mode classification, clustering and mechanical reference models. The current R1 analysis is in `scientific_revision/`; the original notebooks and supplementary XGBoost v4 outputs remain historical evidence.
 
-| Path | Description |
-| --- | --- |
-| `data/FRP_Dataset_v1_FINAL_VALIDATED_LOCKED.xlsx` | Frozen workbook. The `Dataset_v1_FROZEN` worksheet is the 53-specimen modeling dataset; the workbook also contains audit and provenance worksheets. |
-| `notebooks/FRP_Classification_Reproducible_LOSO.ipynb` | Failure-mode classification with study-aware validation. |
-| `notebooks/FRP_Clustering_Reproducible.ipynb` | Unsupervised clustering analysis. |
-| `notebooks/FRP_Regression_Vf_Reproducible_LOSO.ipynb` | Regression of `Vf_kN` with study-aware validation. |
-| `notebooks/XGBoost_FRP_v4_Colab_Validacion_Completa.ipynb` | Supplementary XGBoost regression/classification, feature sets X1/X2, leave-one-study-out and repeated random validation. |
-| `results/XGBoost_FRP_v4_resultados.zip` | Exported supplementary XGBoost predictions, fold metrics, hyperparameters, summary, and run metadata. |
-| `results/FRP_XGBoost_v4_auditoria.csv` | Audit table for the deposited metric checks. |
-| `results/FRP_XGBoost_v4_protocol_comparison.png` | Exported comparison figure. |
-| `provenance/SHA256SUMS.txt` | SHA-256 checksums for the deposited files. |
-| `provenance/PUBLICATION_CHECKLIST.md` | Outstanding publication and validation tasks. |
+R1 contains 12 direct-model scenarios, 14 hybrid configurations plus nested selection, a 331-record sensitivity compilation, 1,999 restricted label permutations, campaign bootstrap inference, 108 clustering configurations, mixed-effects analyses and source-definition sensitivities. The 331-record compilation is not a newly verified experimental dataset. See the [scientific README](scientific_revision/README.md) and [reproduction guide](scientific_revision/REPRODUCTION.md).
 
-## Open notebooks in Google Colab
+This version does not certify that the manuscript is ready for submission. Unresolved S3/S5 source questions, Alzate/ACI example discrepancies and material-harmonization assumptions remain explicit in [KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 
-Each link opens the notebook from the repository's `main` branch. Colab requires access to the workbook; when prompted by a notebook, upload `data/FRP_Dataset_v1_FINAL_VALIDATED_LOCKED.xlsx`.
+## Start with verification
 
-- [Classification (LOSO)](https://colab.research.google.com/github/mauricioramirezv/FRP-Shear-Strength-ML-Benchmark/blob/main/notebooks/FRP_Classification_Reproducible_LOSO.ipynb)
-- [Clustering](https://colab.research.google.com/github/mauricioramirezv/FRP-Shear-Strength-ML-Benchmark/blob/main/notebooks/FRP_Clustering_Reproducible.ipynb)
-- [Regression (LOSO)](https://colab.research.google.com/github/mauricioramirezv/FRP-Shear-Strength-ML-Benchmark/blob/main/notebooks/FRP_Regression_Vf_Reproducible_LOSO.ipynb)
-- [Supplementary XGBoost v4](https://colab.research.google.com/github/mauricioramirezv/FRP-Shear-Strength-ML-Benchmark/blob/main/notebooks/XGBoost_FRP_v4_Colab_Validacion_Completa.ipynb)
-
-## Running the notebooks
-
-### Google Colab
-
-1. Open a notebook using one of the links above.
-2. Use a fresh Python runtime. Install the notebook dependencies in a Colab cell with `%pip install numpy pandas scipy scikit-learn xgboost matplotlib openpyxl notebook`. The project does not pin package versions, so this command installs the versions currently available from PyPI and may not reproduce the archived run exactly.
-3. Upload the frozen workbook when the notebook asks for it. Some notebooks search for it in the current directory or `/content`; the supplementary XGBoost notebook explicitly asks for one `.xlsx` file.
-4. Run cells in order. Download any generated output archive if you need to retain results.
-
-### Local Python environment
-
-From the repository root, create and activate a virtual environment, then install dependencies:
+Python 3.10 or newer is sufficient for the project helpers and archive verification. They use only the standard library; Git is additionally needed for repository preparation and integration tests.
 
 ```bash
-python -m venv .venv
-# Activate the environment using the command for your operating system.
-python -m pip install -r requirements.txt
-jupyter notebook
+python scripts/verify_project.py
+python scripts/check_environment.py
 ```
 
-Open a notebook from `notebooks/`. The workbook is stored under `data/`, while notebook input cells search for a workbook in the current directory or `/content`, or use the Colab upload API. For local execution, edit the relevant input cell to point to `../data/FRP_Dataset_v1_FINAL_VALIDATED_LOCKED.xlsx` (relative to the notebook directory) and remove or bypass any `google.colab.files.upload()` fallback. These manual changes have not been tested here.
+The first command checks the delivery manifest, historical file mappings, Python/JSON syntax and all 3,096 scientific inventory entries. The second reports whether the installed environment matches the scientific lock. An environment mismatch does not prevent opening the project or verifying/restoring archived results.
 
-The requirements are currently unpinned. The supplementary XGBoost archive records versions for that run, but does not establish a version-locked environment for all four notebooks. Differences in Python, package versions, platform, and numerical libraries can affect results. No complete clean-runtime execution of all four notebooks is claimed by this repository documentation.
+## Continue the existing Git history
 
-## Data provenance, rights, and reuse
+Repository: [mauricioramirezv/FRP-Shear-Strength-ML-Benchmark](https://github.com/mauricioramirezv/FRP-Shear-Strength-ML-Benchmark).
 
-The workbook describes an audited compilation derived from published experimental campaigns and includes source and quality-audit worksheets. Cite the original experimental publications when using compiled records. The complete primary-source bibliography, inclusion/exclusion criteria, and source reconciliation materials should be reviewed and completed before publication.
+Base: [`116a20521db577fdc87d6ed878247e02be8b9842`](https://github.com/mauricioramirezv/FRP-Shear-Strength-ML-Benchmark/commit/116a20521db577fdc87d6ed878247e02be8b9842).
 
-Redistribution rights for this compilation have not been confirmed in the supplied project materials. **Do not publish or redistribute the workbook until the authors and relevant rights holders confirm permission.** This repository does not grant a reuse license. No license file is included; do not add one until redistribution rights and author approval are established. Do not include third-party PDFs, unpublished source material, credentials, or temporary files.
+The downloadable folder contains source files and an integrity manifest, without `.git`. The helper creates a normal clone and imports this payload:
 
-## Known limitations and pending work
+```bash
+python scripts/prepare_git.py --destination ../FRP-Shear-Strength-ML-Benchmark-git --plan
+python scripts/prepare_git.py --destination ../FRP-Shear-Strength-ML-Benchmark-git
+```
 
-- Re-run each notebook from a clean environment with the frozen workbook and record the exact environment and outcomes before claiming computational reproducibility.
-- Confirm workbook redistribution rights and complete primary-source citations and inclusion/exclusion documentation.
-- Resolve and document the original-versus-supplementary XGBoost protocol differences.
-- Add or identify code and outputs for the manuscript analyses that are not represented here, including mechanics-based benchmarks and residual heterogeneity.
-- Confirm author approval and citation metadata. Add a persistent release DOI only after a release is created and archived.
+It checks the upstream base, creates `sci-r1-scientific-revision-2026-12-14` and leaves imported changes uncommitted. Open the resulting folder to continue work. For an existing clean clone, use `--existing PATH`. If upstream `main` has advanced, it stops before copying so the differences can be reviewed. See [GITHUB_WORKFLOW.md](docs/GITHUB_WORKFLOW.md). Preparation performs no push, commit, tag or release.
 
-The deposited predictions and metrics are preserved as supplied. This repository preparation does not alter scientific results to match the manuscript.
+## Restore archived results
 
-## Citation
+Summary CSVs are directly readable. Detailed results occupy 20 ZIP groups split into 28 chunks. The restorer checks and rejoins them in a new destination:
 
-Cite the accompanying manuscript and the original experimental sources. Add the final bibliographic reference and release DOI after author approval and publication.
+```bash
+python scripts/run_science.py restore --destination ../FRP_R1_restored
+```
+
+Only the data-file locations in 12 restored run manifests are rebased, with an audit trail in `RESTORE_AUDIT.json`. Original archives and numerical values remain unchanged. Restoration does not refit models.
+
+## Scientific environment
+
+The reference execution used **Python 3.12.16** and the 19 exact versions in [requirements.lock.txt](scientific_revision/protocol/requirements.lock.txt). The recorded environment is [environment.json](scientific_revision/protocol/environment.json). The driver also checks the exact Python patch version.
+
+Windows PowerShell, with the matching interpreter installed:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe --version
+.\.venv\Scripts\python.exe -m pip install -r scientific_revision/protocol/requirements.lock.txt
+.\.venv\Scripts\python.exe scripts/check_environment.py --strict
+```
+
+`py -3.12` selects an installed 3.12 interpreter; confirm that its patch version is **3.12.16**. On Linux/macOS, use the matching `python3.12` and `.venv/bin/python`. If an exact version is unavailable, record and resolve the discrepancy instead of silently relaxing the lock.
+
+The root `requirements.txt` belongs to the historical notebooks and is preserved verbatim. Use the R1 lock for the current analysis. This delivery did not test a new installation from PyPI or native Windows execution.
+
+## Run the current analysis
+
+Use the Python executable from the matching environment:
+
+```bash
+python scripts/run_science.py plan --destination ../FRP_R1_new_run
+python scripts/run_science.py smoke --destination ../FRP_R1_smoke
+python scripts/run_science.py reproduce --destination ../FRP_R1_new_run --jobs 4
+```
+
+`plan` validates the environment and prints 31 stages. `smoke` executes seven data/mechanics checks. `reproduce` executes all scientific stages, including fitting and inference, and can take substantially longer. Each output destination must be new. The wrapper sets `PYTHONUTF8=1` for the driver and all child processes so that the original scientific code also handles UTF-8 on Windows.
+
+Use `prepare` to copy source inputs and write the plan without running analyses. Private manuscript and reviewer-response generation is outside this public scientific package.
+
+## Project map
+
+| Path | Purpose |
+| --- | --- |
+| `INICIO_CODEX.md`, `PROMPT_CODEX.md` | Spanish setup and a task to paste into Codex. |
+| `AGENTS.md` | Project guidance for coding agents. |
+| `VERSION`, `CHANGELOG.md` | Package version and actual changes. |
+| `docs/` | Version policy, GitHub workflow, scientific limits and original documentation copies. |
+| `data/`, `notebooks/`, `results/`, `requirements.txt` | Historical research files, preserved byte for byte. |
+| `scientific_revision/` | Current R1 source, audit, protocol, summary tables and full archived results. |
+| `scripts/` | Git preparation, verification, environment report, execution wrapper and staging. |
+| `tests/` | Focused tests for Git preparation and refusal to overwrite work. |
+| `provenance/UPSTREAM_SNAPSHOT.json` | Mapping and hashes for the 13 original repository files. |
+| `provenance/HANDOFF_VALIDATION.json` | Checks actually performed for this delivery. |
+| `package_manifest.json` | SHA-256 and size of each delivery file except itself. |
+
+## Version and verification status
+
+Dataset **v1**, editorial **R1** and package **1.0.0-rc.1** are separate identifiers. The proposed tag is `v1.0.0-rc.1`; this delivery claims no new remote branch, tag, release or DOI. See [VERSIONING.md](docs/VERSIONING.md).
+
+The handoff restored all scientific files, validated the 31-stage plan and ran seven inexpensive data/mechanics stages in the matching local environment. A fresh full ML refit, native Windows execution and a new dependency installation were not performed. The exact scope is recorded in [HANDOFF_VALIDATION.json](provenance/HANDOFF_VALIDATION.json).
+
+`provenance/SHA256SUMS.txt` and `provenance/PUBLICATION_CHECKLIST.md` are unchanged historical records. Original README/ignore files are preserved under `docs/history/`. Use `verify_project.py` for this delivery; the historical checksum list refers to the previous README.
+
+## Citation and reuse
+
+Cite the accompanying manuscript, original experimental publications and exact commit/version used. The recovered repository has no license file; this package introduces no new reuse license. A pre-existing dataset DOI does not identify these new results. Record a new release DOI only after that exact version has been archived.
+
+Private editorial correspondence, response letters and third-party PDFs are outside this package. Generated scientific figure PDFs remain in the scientific archive.
+
+## Official references
+
+- [Codex in an IDE](https://learn.chatgpt.com/docs/codex/ide)
+- [Project instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+- [Git clone](https://git-scm.com/docs/git-clone)
+- [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
+
+References checked on 2026-12-14.

@@ -1,0 +1,12 @@
+{
+  "all_checks_passed": true,
+  "n_new_named_candidates": 14,
+  "n_with_nested_selection": 15,
+  "n_predictions": 795,
+  "n_outer_campaigns": 8,
+  "n_median_residual_predictions_independently_recomputed": 106,
+  "input_sha256": "28fe78319fb1f648526b82592ca32a1e7bbd0aeaa09b09c4af235b9ba490f004",
+  "predictions_sha256": "a113398fac02411695dfcaa1173d8bff6012b96e7cdb12b435e879751fe87fb7",
+  "code_sha256": "a2abd4bc8d68813f1056894d27d2083a2ddb50b1ec7ba5c80185b5e982a6025a",
+  "scope": "Checks complete new inventory, group holdouts, selected inner score, predictions and metrics; not recovery of unknown historical configurations."
+}

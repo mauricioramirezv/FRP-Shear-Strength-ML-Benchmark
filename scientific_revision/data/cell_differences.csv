@@ -1,0 +1,30 @@
+row_id,paper_ref,study_id,specimen,variable,raw_value,verified_value,delta,source_sheet,source_url,verified_layer_note
+A1-146,56,S5,CP2-VW,ffu_MPa,3550.0,3160.0,-390.0,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.1016/j.conbuildmat.2007.01.021,Kim primary material mapping: ffu/Ef 3550/235→3160/158
+A1-146,56,S5,CP2-VW,Ef_GPa,235.0,158.0,-77.0,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.1016/j.conbuildmat.2007.01.021,Kim primary material mapping: ffu/Ef 3550/235→3160/158
+A1-147,56,S5,CP2-1VS,ffu_MPa,3550.0,3160.0,-390.0,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.1016/j.conbuildmat.2007.01.021,Kim primary material mapping: ffu/Ef 3550/235→3160/158
+A1-147,56,S5,CP2-1VS,Ef_GPa,235.0,158.0,-77.0,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.1016/j.conbuildmat.2007.01.021,Kim primary material mapping: ffu/Ef 3550/235→3160/158
+A1-148,56,S5,CP2-1DS,ffu_MPa,3550.0,3160.0,-390.0,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.1016/j.conbuildmat.2007.01.021,Kim primary material mapping: ffu/Ef 3550/235→3160/158
+A1-148,56,S5,CP2-1DS,Ef_GPa,235.0,158.0,-77.0,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.1016/j.conbuildmat.2007.01.021,Kim primary material mapping: ffu/Ef 3550/235→3160/158
+A1-150,56,S5,CP3-1VS,ffu_MPa,3550.0,3160.0,-390.0,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.1016/j.conbuildmat.2007.01.021,Kim primary material mapping: ffu/Ef 3550/235→3160/158
+A1-150,56,S5,CP3-1VS,Ef_GPa,235.0,158.0,-77.0,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.1016/j.conbuildmat.2007.01.021,Kim primary material mapping: ffu/Ef 3550/235→3160/158
+A1-151,56,S5,CS2-VW,ffu_MPa,3160.0,3550.0,390.0,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.1016/j.conbuildmat.2007.01.021,Kim primary material mapping: ffu/Ef 3160/158→3550/235
+A1-151,56,S5,CS2-VW,Ef_GPa,158.0,235.0,77.0,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.1016/j.conbuildmat.2007.01.021,Kim primary material mapping: ffu/Ef 3160/158→3550/235
+A1-152,56,S5,CS2-DW,ffu_MPa,3160.0,3550.0,390.0,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.1016/j.conbuildmat.2007.01.021,Kim primary material mapping: ffu/Ef 3160/158→3550/235
+A1-152,56,S5,CS2-DW,Ef_GPa,158.0,235.0,77.0,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.1016/j.conbuildmat.2007.01.021,Kim primary material mapping: ffu/Ef 3160/158→3550/235
+A1-153,56,S5,CS3-VW,ffu_MPa,3160.0,3550.0,390.0,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.1016/j.conbuildmat.2007.01.021,Kim primary material mapping: ffu/Ef 3160/158→3550/235
+A1-153,56,S5,CS3-VW,Ef_GPa,158.0,235.0,77.0,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.1016/j.conbuildmat.2007.01.021,Kim primary material mapping: ffu/Ef 3160/158→3550/235
+A1-154,56,S5,CS3-DW,ffu_MPa,3160.0,3550.0,390.0,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.1016/j.conbuildmat.2007.01.021,Kim primary material mapping: ffu/Ef 3160/158→3550/235
+A1-154,56,S5,CS3-DW,Ef_GPa,158.0,235.0,77.0,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.1016/j.conbuildmat.2007.01.021,Kim primary material mapping: ffu/Ef 3160/158→3550/235
+A1-155,57,S6,U4,rho_fv,0.15,0.1332,-0.01679999999999998,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.1061/(ASCE)CC.1943-5614.0000072,rho_fv 0.15→0.1332%; sf retained as center-to-center pitch (primary reports clear gap)
+A1-156,57,S6,U5,rho_fv,0.15,0.1332,-0.01679999999999998,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.1061/(ASCE)CC.1943-5614.0000072,rho_fv 0.15→0.1332%; sf retained as center-to-center pitch (primary reports clear gap)
+A1-157,57,S6,U6,rho_fv,0.15,0.1332,-0.01679999999999998,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.1061/(ASCE)CC.1943-5614.0000072,rho_fv 0.15→0.1332%; sf retained as center-to-center pitch (primary reports clear gap)
+A1-158,57,S6,W7,rho_fv,0.15,0.222,0.07200000000000001,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.1061/(ASCE)CC.1943-5614.0000072,rho_fv 0.15→0.222%; sf retained as center-to-center pitch (primary reports clear gap)
+A1-188,63,S1,S1a,rho_fv,0.25,0.22,-0.03,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.14359/531,rho_fv 0.25→0.22% from primary evidence
+A1-189,63,S1,S1b,rho_fv,0.25,0.22,-0.03,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.14359/531,rho_fv 0.25→0.22% from primary evidence
+A1-190,63,S1,S1(45),rho_fv,0.26,0.22,-0.04000000000000001,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.14359/531,rho_fv 0.26→0.22% from primary evidence
+A1-191,63,S1,S2a,rho_fv,0.37,0.33,-0.03999999999999998,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.14359/531,rho_fv 0.37→0.33% from primary evidence
+A1-192,63,S1,S2b,rho_fv,0.37,0.33,-0.03999999999999998,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.14359/531,rho_fv 0.37→0.33% from primary evidence
+A1-193,63,S1,S2(45),rho_fv,0.39,0.33,-0.06,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.14359/531,rho_fv 0.39→0.33% from primary evidence
+A1-194,63,S1,S3a,rho_fv,0.5,0.44,-0.06,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.14359/531,rho_fv 0.5→0.44% from primary evidence
+A1-195,63,S1,S3b,rho_fv,0.5,0.44,-0.06,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.14359/531,rho_fv 0.5→0.44% from primary evidence
+A1-196,63,S1,S3(45),rho_fv,0.52,0.44,-0.08000000000000002,Master_Data → Dataset_v1_FROZEN,https://doi.org/10.14359/531,rho_fv 0.52→0.44% from primary evidence

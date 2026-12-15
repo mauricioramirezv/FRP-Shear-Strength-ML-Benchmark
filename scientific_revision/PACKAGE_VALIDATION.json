@@ -1,0 +1,18 @@
+{
+  "scientific_files_checked": 3096,
+  "archive_groups": 20,
+  "archive_chunks": 28,
+  "all_checksums_validated": true,
+  "restored_successfully_in_new_directory": true,
+  "direct_scenarios_audited_after_restoration": 12,
+  "all_direct_scenario_audits_passed": true,
+  "hybrid_predictions_audited_after_restoration": 795,
+  "all_hybrid_audits_passed": true,
+  "within_campaign_permutations_audited_after_restoration": 1999,
+  "permutation_audit_passed": true,
+  "scientific_driver_dry_run_stages": 31,
+  "private_editorial_inputs_required_by_default_science": false,
+  "fresh_complete_ML_refit_performed_for_this_packaging_check": false,
+  "new_git_branch_created": false,
+  "publication_blocked_by_automatic_approval_review": true
+}

@@ -1,0 +1,2 @@
+# Current scientific revision; the root requirements.txt is historical.
+-r scientific_revision/protocol/requirements.lock.txt

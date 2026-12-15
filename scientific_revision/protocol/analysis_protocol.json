@@ -1,0 +1,200 @@
+{
+  "seed": 20261001,
+  "release": "SCI-R1-unified-2026-12-14",
+  "regression_grids": {
+    "Dummy": {},
+    "Linear": {},
+    "Ridge": {
+      "alpha": [
+        0.1,
+        1.0,
+        10.0,
+        100.0
+      ]
+    },
+    "Lasso": {
+      "alpha": [
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ]
+    },
+    "ElasticNet": {
+      "alpha": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "l1_ratio": [
+        0.2,
+        0.5,
+        0.8
+      ]
+    },
+    "SVR_RBF": {
+      "C": [
+        1.0,
+        10.0,
+        100.0
+      ],
+      "epsilon": [
+        0.01,
+        0.1
+      ],
+      "gamma": [
+        "scale",
+        0.1
+      ]
+    },
+    "RandomForest": {
+      "max_depth": [
+        null,
+        3
+      ],
+      "min_samples_leaf": [
+        1,
+        2,
+        4
+      ]
+    },
+    "GradientBoosting": {
+      "max_depth": [
+        1,
+        2
+      ],
+      "learning_rate": [
+        0.03,
+        0.1
+      ],
+      "min_samples_leaf": [
+        1,
+        3
+      ]
+    },
+    "XGBoost": {
+      "max_depth": [
+        2,
+        3
+      ],
+      "learning_rate": [
+        0.03,
+        0.1
+      ],
+      "subsample": [
+        0.8,
+        1.0
+      ]
+    }
+  },
+  "classification_grids": {
+    "Dummy": {},
+    "LDA": {
+      "shrinkage": [
+        "auto",
+        0.1,
+        0.5
+      ]
+    },
+    "SVM_RBF": {
+      "C": [
+        0.5,
+        1.0,
+        5.0
+      ],
+      "gamma": [
+        "scale",
+        0.1
+      ]
+    },
+    "KNN": {
+      "n_neighbors": [
+        3,
+        5,
+        7
+      ],
+      "weights": [
+        "uniform",
+        "distance"
+      ]
+    },
+    "RandomForest": {
+      "max_depth": [
+        null,
+        3
+      ],
+      "min_samples_leaf": [
+        1,
+        2,
+        4
+      ]
+    },
+    "XGBoost": {
+      "max_depth": [
+        2,
+        3
+      ],
+      "learning_rate": [
+        0.03,
+        0.1
+      ],
+      "subsample": [
+        0.8,
+        1.0
+      ]
+    },
+    "Logistic_small": {
+      "C": [
+        0.1,
+        1.0,
+        10.0
+      ]
+    }
+  },
+  "trees": {
+    "RandomForest": 200,
+    "GradientBoosting": 100,
+    "XGBoost": 200
+  },
+  "RF_max_features_regression": 0.7,
+  "RF_max_features_classification": "sqrt",
+  "xgboost_colsample_bytree": 1.0,
+  "regression_target_standardization": "mean and population SD of each training split, all algorithms; reversed before scoring",
+  "dimensionless_target": "1000*Vf_kN/(bw_mm*d_mm*fc_MPa); denominator in N, so ratio is dimensionless",
+  "target_tuning": "pooled inner MAE in the target space being trained; outer predictions also reconstructed in kN",
+  "classification_tuning": "balanced accuracy from pooled inner validation predictions; one-class training uses a constant training-class prediction",
+  "regression_candidates": "9 algorithms x (X1,X2_fold), including two identical dummy references; 18 named candidates",
+  "classification_candidates": "6 algorithms x (X1,X2_fold), plus Logistic_small(WC,alpha_f_deg); 13 candidates",
+  "categorical_encoding": "predefined physical vocabulary S/U/C, S reference; numeric imputation/scaling fitted within each training split",
+  "X2_fold": {
+    "correlation_threshold": 0.9,
+    "VIF_threshold": 10.0,
+    "priority": [
+      "bw_mm",
+      "df_mm",
+      "a_d",
+      "fc_MPa",
+      "rho_fv",
+      "Ef_GPa",
+      "alpha_f_deg",
+      "rho_sv",
+      "fvy_MPa",
+      "rho_s",
+      "fsy_MPa",
+      "ffu_MPa",
+      "d_mm",
+      "tf_mm",
+      "wf_mm",
+      "sf_mm"
+    ],
+    "selection_uses_y": false,
+    "algorithm": "drop training constants; greedy absolute-Pearson pruning in fixed physical priority; iterative largest VIF deletion with deterministic priority tie-break; retain WC"
+  },
+  "outer_LOSO": "each paper_ref withheld once",
+  "outer_random": "RepeatedKFold or RepeatedStratifiedKFold, 5 folds x 5 repeats",
+  "inner_LOSO": "GroupKFold(min(5,number of training campaigns))",
+  "inner_random": "4-fold KFold or StratifiedKFold, training-only; splits frozen for all candidates",
+  "selection": "per outer fold, choose candidate with best pooled inner score; no outer outcomes used",
+  "wrapping_rule": "enumerate the 8 binary mappings of S/U/C, maximize training BA; ties prefer fewer rupture categories, then lexicographic mapping; separately retain historical fixed rule as exploratory",
+  "scope": "new uniformly implemented reanalysis with compact fully enumerated grids, not a replication of historical exhaustive grids; no grid is changed after seeing outcomes"
+}

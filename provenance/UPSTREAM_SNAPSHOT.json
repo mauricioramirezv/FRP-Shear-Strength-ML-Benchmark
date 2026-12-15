@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/mauricioramirezv/FRP-Shear-Strength-ML-Benchmark",
+  "base_commit": "116a20521db577fdc87d6ed878247e02be8b9842",
+  "git_tree": "31cfda87602f6fb49b22670ae67de0c2f95c1e6d",
+  "inspected_date_bogota": "2026-12-14",
+  "retrieval": "GitHub API, each blob content hash verified; no reconstructed Git history",
+  "files": [
+    {
+      "repository_path": ".gitignore",
+      "path": "docs/history/gitignore_before_R1.txt",
+      "bytes": 228,
+      "sha256": "78fa60581d365c5bbcdf5dc56fbd6e2aef3e70acb92c6a3785844dbddcd18afa",
+      "git_blob_sha1": "6861d6d097c850f8236de3eb4e2cc789d7cac4bd"
+    },
+    {
+      "repository_path": "README.md",
+      "path": "docs/history/README_before_R1.md",
+      "bytes": 7108,
+      "sha256": "a3318d42d0c07d63d709b081de68a25ca8a10738c3a92c6161dc5055b0ff510c",
+      "git_blob_sha1": "ade5b28e728b8fb273eb0cf2d29195a604f3a704"
+    },
+    {
+      "repository_path": "data/FRP_Dataset_v1_FINAL_VALIDATED_LOCKED.xlsx",
+      "path": "data/FRP_Dataset_v1_FINAL_VALIDATED_LOCKED.xlsx",
+      "bytes": 278370,
+      "sha256": "6ecb4c23c3a989baf96afb0d6fa918860ad4685b6faa7e12e1b2b600d4d47e3a",
+      "git_blob_sha1": "9645ba6ecc140f59bc6fc89b3d7f9aa35d380131"
+    },
+    {
+      "repository_path": "notebooks/FRP_Classification_Reproducible_LOSO.ipynb",
+      "path": "notebooks/FRP_Classification_Reproducible_LOSO.ipynb",
+      "bytes": 22466,
+      "sha256": "b827fa95426bfe64fa611143627c8e7b16560d7242cc0461b9feeff6dac2fb26",
+      "git_blob_sha1": "d86581ea896bb904046f068238c6b5f7834a821f"
+    },
+    {
+      "repository_path": "notebooks/FRP_Clustering_Reproducible.ipynb",
+      "path": "notebooks/FRP_Clustering_Reproducible.ipynb",
+      "bytes": 30631,
+      "sha256": "8a2209ff153f5f0459ebf8ca9c5dc760334af27ff191f2fe6b18a75c3f4ffbd3",
+      "git_blob_sha1": "416b354f09ef757619cd7f139d8cbaa56a5e6933"
+    },
+    {
+      "repository_path": "notebooks/FRP_Regression_Vf_Reproducible_LOSO.ipynb",
+      "path": "notebooks/FRP_Regression_Vf_Reproducible_LOSO.ipynb",
+      "bytes": 24954,
+      "sha256": "0227d45a8b15241e7ade61254992413ae1ab373d8487b63d5a0a40d4e625beee",
+      "git_blob_sha1": "d0cb265e3af746b2bb64ac11980d7ef3a3a114f6"
+    },
+    {
+      "repository_path": "notebooks/XGBoost_FRP_v4_Colab_Validacion_Completa.ipynb",
+      "path": "notebooks/XGBoost_FRP_v4_Colab_Validacion_Completa.ipynb",
+      "bytes": 13105,
+      "sha256": "c62106a70f883e73d5622fe6cd4066eed1d9c76c490b58c219005c1742657cb4",
+      "git_blob_sha1": "0f6ef105ed58ab095b1938743a1a836f2609d4cc"
+    },
+    {
+      "repository_path": "provenance/PUBLICATION_CHECKLIST.md",
+      "path": "provenance/PUBLICATION_CHECKLIST.md",
+      "bytes": 701,
+      "sha256": "df944d55e56151029c698e1c999326563b2e542ae12526bc03793891e083fb6a",
+      "git_blob_sha1": "bb8d041d4d0a754a266686bf3d43928dab47b1d6"
+    },
+    {
+      "repository_path": "provenance/SHA256SUMS.txt",
+      "path": "provenance/SHA256SUMS.txt",
+      "bytes": 1242,
+      "sha256": "081dda9328a7c883e924681b0dd66b907019c9ca3a07884067aead6d33ed4a08",
+      "git_blob_sha1": "5ca573c5f2f3f515778b337d63128ad7082e00e8"
+    },
+    {
+      "repository_path": "requirements.txt",
+      "path": "requirements.txt",
+      "bytes": 69,
+      "sha256": "1131e59fa0494c2062890e2ab14dbeb210600a4b6f7ae1b37d633706302527a9",
+      "git_blob_sha1": "d66a6ed231eb42614a3433bb98ce4d84c63e64b7"
+    },
+    {
+      "repository_path": "results/FRP_XGBoost_v4_auditoria.csv",
+      "path": "results/FRP_XGBoost_v4_auditoria.csv",
+      "bytes": 1049,
+      "sha256": "71efc3c17a2a37d961d04e651aec401c0b2dcb5962ca65f15a3a038f599cd5a7",
+      "git_blob_sha1": "a3f7d91e0f6d68d94ac6cbe04b58ae9f71977177"
+    },
+    {
+      "repository_path": "results/FRP_XGBoost_v4_protocol_comparison.png",
+      "path": "results/FRP_XGBoost_v4_protocol_comparison.png",
+      "bytes": 66047,
+      "sha256": "02853746bbb16288cb540c142005dd05e2f1990d6e080070fe5dab0aefd76a21",
+      "git_blob_sha1": "2520acd41ca10612c966bf5a6298e726f07545b9"
+    },
+    {
+      "repository_path": "results/XGBoost_FRP_v4_resultados.zip",
+      "path": "results/XGBoost_FRP_v4_resultados.zip",
+      "bytes": 18296,
+      "sha256": "372f93eeb44d1f1d1fac862b62bf928e3d734a09287a28c7c0ae2936b6438db5",
+      "git_blob_sha1": "74c0eb2daed1e5b696064a01548b8a6157b366d2"
+    }
+  ]
+}

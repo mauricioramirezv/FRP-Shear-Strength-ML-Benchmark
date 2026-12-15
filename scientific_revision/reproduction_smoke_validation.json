@@ -1,0 +1,57 @@
+{
+  "verified_53.csv": {
+    "n": 53,
+    "equal_frames": true,
+    "byte_identical": true
+  },
+  "raw_matched_53.csv": {
+    "n": 53,
+    "equal_frames": true,
+    "byte_identical": true
+  },
+  "broad_compilation_331.csv": {
+    "n": 331,
+    "equal_frames": true,
+    "byte_identical": true
+  },
+  "verified_without_S3.csv": {
+    "n": 49,
+    "equal_frames": true,
+    "byte_identical": true
+  },
+  "verified_without_S5.csv": {
+    "n": 45,
+    "equal_frames": true,
+    "byte_identical": true
+  },
+  "verified_without_S8.csv": {
+    "n": 47,
+    "equal_frames": true,
+    "byte_identical": true
+  },
+  "mechanics": {
+    "n_predictions": 212,
+    "max_abs_difference_kN": 0.0,
+    "independent_check": {
+      "implementation_sha256": "4369c76f25c3e4bd7600da774d88d4bfa1092e749e26780b4975a750ff05c451",
+      "n_independent_predictions": 212,
+      "max_abs_difference_kN": 5.684341886080802e-14,
+      "ACI_zero_n": 11,
+      "ACI_zero_campaigns": {
+        "S1": 9,
+        "S7": 2
+      },
+      "ACI_positive_n": 42,
+      "ACI_positive_campaign_n": 6,
+      "CT_short_branch_equivalence": true,
+      "CT_branch_continuity_at_lambda_1": true,
+      "interpretation": "Independent computational audit; primary worked-example reconciliation remains incomplete for Alzate and convention-dependent for ACI."
+    }
+  },
+  "isolated_copy": {
+    "input_files": 54,
+    "copied_old_fit_outputs": false,
+    "copied_pdfs": false,
+    "execution_complete_for_full_science": false
+  }
+}

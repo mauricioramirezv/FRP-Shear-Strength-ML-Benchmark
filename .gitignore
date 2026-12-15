@@ -6,12 +6,30 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 
-# Local secrets and environment configuration
+# Local credentials and configuration
 .env
 .env.*
 !.env.example
+*.pem
+*.key
 
-# OS and temporary files
+# Runtime outputs
+_local/
+SCI_R1_reproduction*/
+SCI_R1_smoke*/
+FRP_R1_restored*/
+FRP_R1_new_run*/
+FRP_R1_smoke*/
+
+# Author-only and temporary material
+private/
+editorial_private/
+reviewer_correspondence/
 .DS_Store
 Thumbs.db
 *.log
+*.tmp
+~$*
+
+# Frozen data and scientific_revision/result_archives are intentional inputs.
+# Do not globally ignore CSV, XLSX, ZIP, PDF or results/.

@@ -1,0 +1,6 @@
+{
+  "source_historical_artifact": "SCI_R1_Etapa3/metricas_regresion_original_recalculadas.csv",
+  "packaged_path": "historical_regression_metrics_reference.csv",
+  "sha256": "3391a62c30d1a43ab66e2947323a55ec16e371571d8e5e42e701aa85599a74b4",
+  "purpose": "Unchanged historical metrics used only to reproduce the original RF-minus-ACI rounding audit; not a new training run."
+}
